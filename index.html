@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuance — Synonym Nuance Helper</title>
+  <meta name="description" content="Explore the subtle differences in connotation, formality, intensity, and subtext between English near-synonyms like cheap, affordable, and inexpensive." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E4D45'/%3E%3Ccircle cx='12' cy='16' r='5' fill='%23FAF9F6' fill-opacity='0.9'/%3E%3Ccircle cx='20' cy='16' r='5' fill='%23E5A84B' fill-opacity='0.88'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <button class="brand" id="brand-home" type="button" aria-label="Go to Nuance home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="currentColor" class="brand-bg"/>
+            <circle cx="12.5" cy="16" r="5.5" fill="#FAF9F6" fill-opacity="0.95"/>
+            <circle cx="19.5" cy="16" r="5.5" fill="#E3A344" fill-opacity="0.88"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">Nuance</span>
+          <span class="brand-tag">Synonym Helper</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-tab is-active" data-view="explore" type="button">
+          <span>Explore</span>
+        </button>
+        <button class="nav-tab" data-view="compare" type="button">
+          <span>Compare Any</span>
+        </button>
+        <button class="nav-tab" data-view="quiz" type="button">
+          <span>Test Your Ear</span>
+        </button>
+        <button class="nav-tab" data-view="saved" type="button">
+          <span>Saved</span>
+          <span class="nav-badge" id="saved-count" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <!-- EXPLORE VIEW -->
+    <section id="view-explore" class="view is-active" aria-label="Explore synonym clusters">
+      <!-- Compact Hero + Search -->
+      <div class="hero-band">
+        <div class="container">
+          <div class="hero-copy">
+            <p class="eyebrow">A field guide to exact wording</p>
+            <h1 class="hero-title">Words that look alike rarely <em>sound</em> alike.</h1>
+            <p class="hero-subtitle">Unpack the subtle shifts in tone, formality, quality, and subtext between near-synonyms — so you always pick the word you actually mean.</p>
+          </div>
+
+          <div class="search-wrap" role="search">
+            <label class="sr-only" for="global-search">Search a word or synonym group</label>
+            <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="global-search"
+              class="search-input"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Try “cheap”, “stubborn”, “ask”, “old”, or “smart vs clever”…"
+            />
+            <span class="search-kbd" aria-hidden="true">/</span>
+            <button id="search-clear" class="search-clear" type="button" hidden aria-label="Clear search">Clear</button>
+            <div id="search-dropdown" class="search-dropdown" hidden role="listbox" aria-label="Search suggestions"></div>
+          </div>
+
+          <div class="category-strip" id="category-strip" role="tablist" aria-label="Filter by category"></div>
+        </div>
+      </div>
+
+      <!-- Featured / Active Cluster Detail Stage -->
+      <div class="container stage-layout">
+        <div class="stage-main" id="cluster-stage" aria-live="polite">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <aside class="stage-sidebar" aria-label="Browse synonym clusters">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">Browse Groups</h2>
+            <span class="sidebar-count" id="cluster-count">0 groups</span>
+          </div>
+          <div class="cluster-list" id="cluster-list" role="list"></div>
+          <div class="sidebar-tip">
+            <p><strong>Shortcuts:</strong> Press <kbd>/</kbd> to search, <kbd>1</kbd>–<kbd>4</kbd> to swap words in the subtext lab, and <kbd>R</kbd> for a random pair.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- COMPARE ANY WORDS VIEW -->
+    <section id="view-compare" class="view" hidden aria-label="Compare any custom words">
+      <div class="container page-section">
+        <div class="section-intro">
+          <p class="eyebrow">Open comparison studio</p>
+          <h1 class="page-title">Compare <em>any</em> 2 to 4 words side by side</h1>
+          <p class="page-subtitle">Enter words separated by commas (e.g., <code>ambitious, driven, ruthless</code>). We'll check our curated guide first, fetch live dictionary definitions &amp; synonyms when online, and let you save your own nuance notes.</p>
+        </div>
+
+        <form id="compare-form" class="compare-form" autocomplete="off">
+          <label class="sr-only" for="compare-input">Words to compare</label>
+          <input
+            id="compare-input"
+            class="compare-input"
+            type="text"
+            placeholder="e.g. frugal, thrifty, stingy   or   curious, nosy, inquisitive"
+            required
+          />
+          <button class="btn btn-primary" type="submit">Compare Words</button>
+          <button class="btn btn-ghost" type="button" id="compare-sample-btn">Load Example</button>
+        </form>
+
+        <div class="compare-quick-chips" id="compare-quick-chips"></div>
+        <div id="compare-results" class="compare-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="view" hidden aria-label="Test your ear nuance quiz">
+      <div class="container page-section">
+        <div class="quiz-header-bar">
+          <div>
+            <p class="eyebrow">Contextual practice</p>
+            <h1 class="page-title">Test your <em>ear</em> for nuance</h1>
+          </div>
+          <div class="quiz-stats" aria-label="Quiz score and streak">
+            <div class="stat-pill">
+              <span class="stat-label">Streak</span>
+              <span class="stat-value" id="quiz-streak">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Accuracy</span>
+              <span class="stat-value" id="quiz-accuracy">—</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Answered</span>
+              <span class="stat-value" id="quiz-answered">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-controls">
+          <div class="quiz-filter-wrap">
+            <label for="quiz-category" class="filter-label">Topic</label>
+            <select id="quiz-category" class="select-input">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+          <div class="quiz-filter-wrap">
+            <label for="quiz-length" class="filter-label">Session length</label>
+            <select id="quiz-length" class="select-input">
+              <option value="5">5 questions</option>
+              <option value="10" selected>10 questions</option>
+              <option value="15">15 questions</option>
+              <option value="all">All available</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary" id="quiz-restart" type="button">New Round</button>
+        </div>
+
+        <div id="quiz-stage" class="quiz-stage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SAVED VIEW -->
+    <section id="view-saved" class="view" hidden aria-label="Saved synonym groups and custom notes">
+      <div class="container page-section">
+        <div class="section-intro-row">
+          <div>
+            <p class="eyebrow">Personal notebook</p>
+            <h1 class="page-title">Saved groups &amp; <em>custom</em> notes</h1>
+            <p class="page-subtitle">Bookmark tricky synonym sets or save your own comparisons from the studio. Everything stays right in your browser.</p>
+          </div>
+          <button class="btn btn-ghost" id="export-saved-btn" type="button" hidden>Export JSON</button>
+        </div>
+
+        <div id="saved-container" class="saved-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Nuance</strong> — Crafted for writers, speakers, and curious readers. <span id="footer-stats"></span></p>
+      <p class="footer-note">Live lookups use the open Free Dictionary API when available; all core guides work completely offline.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts (deferred, order-preserving so app works via http:// AND file://) -->
+  <script defer src="data/clusters-1.js"></script>
+  <script defer src="data/clusters-2.js"></script>
+  <script defer src="js/nuance-map.js"></script>
+  <script defer src="js/compare.js"></script>
+  <script defer src="js/quiz.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
